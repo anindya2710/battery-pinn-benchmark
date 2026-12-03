@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "battery-pinn-benchmark"
+version = "0.1.0"
+description = "A physics-informed neural network for diffusion in a battery electrode particle, benchmarked against an exact solution and PyBaMM"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Anindya Mitra" }]
+keywords = ["physics-informed-neural-networks", "pinn", "battery-modelling", "pybamm", "scientific-machine-learning"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "torch>=2.4",
+    "pybamm>=25.12",
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+battery-pinn = "battery_pinn.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/anindya2710/battery-pinn-benchmark"
+Issues = "https://github.com/anindya2710/battery-pinn-benchmark/issues"
+
+[tool.setuptools.packages.find]
+include = ["battery_pinn*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

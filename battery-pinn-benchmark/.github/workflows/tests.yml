@@ -1,0 +1,33 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+        deps: ["latest"]
+        include:
+          # the exact versions in requirements.txt, which produced results/
+          - python-version: "3.13"
+            deps: "pinned"
+    name: python ${{ matrix.python-version }}, ${{ matrix.deps }} dependencies
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies (CPU-only PyTorch)
+        run: |
+          if [ "${{ matrix.deps }}" = "pinned" ]; then
+            pip install "$(grep -E '^torch==' requirements.txt)" --index-url https://download.pytorch.org/whl/cpu
+            # The CPU build's version carries a "+cpu" label, which still meets the exact pin
+            # (PEP 440), so this step keeps it rather than fetching the CUDA build.
+            pip install -r requirements.txt
+          else
+            pip install torch --index-url https://download.pytorch.org/whl/cpu
+          fi
+      - run: pip install -e ".[dev]"
+      - run: python -m pytest -q
+      - run: battery-pinn benchmark --quick --seeds 0 --out /tmp/quick

@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# operating system, editor and coverage files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.coverage
+htmlcov/
+
+# trained weights and editor swap files
+*.pt
+*.pth
+*.swp
+*~
+
+# partial benchmark runs (removed when a benchmark finishes)
+results/runs/

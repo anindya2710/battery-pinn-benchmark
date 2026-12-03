@@ -1,0 +1,7 @@
+# Versions the results in results/ were produced with.
+torch==2.15.0
+pybamm==26.11.0.1
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2
+pytest==9.1.1

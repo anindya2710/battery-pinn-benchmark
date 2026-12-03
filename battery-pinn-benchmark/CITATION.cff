@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and cite PyBaMM, which it uses as a reference."
+title: "battery-pinn-benchmark: a physics-informed neural network for diffusion in a battery particle, checked against an exact solution and PyBaMM"
+type: software
+authors:
+  - family-names: Mitra
+    given-names: Anindya
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/anindya2710/battery-pinn-benchmark"
+keywords:
+  - physics-informed neural networks
+  - battery modelling
+  - PyBaMM
+references:
+  - type: article
+    title: "Python Battery Mathematical Modelling (PyBaMM)"
+    authors:
+      - family-names: Sulzer
+        given-names: Valentin
+      - family-names: Marquis
+        given-names: Scott G.
+      - family-names: Timms
+        given-names: Robert
+      - family-names: Robinson
+        given-names: Martin
+      - family-names: Chapman
+        given-names: S. Jon
+    journal: "Journal of Open Research Software"
+    volume: 9
+    issue: 1
+    start: 14
+    year: 2021
+    doi: 10.5334/jors.309
+  - type: article
+    title: "An asymptotic derivation of a single particle model with electrolyte"
+    authors:
+      - family-names: Marquis
+        given-names: Scott G.
+      - family-names: Sulzer
+        given-names: Valentin
+      - family-names: Timms
+        given-names: Robert
+      - family-names: Please
+        given-names: Colin P.
+      - family-names: Chapman
+        given-names: S. Jon
+    journal: "Journal of The Electrochemical Society"
+    volume: 166
+    issue: 15
+    start: A3693
+    end: A3706
+    year: 2019
+    doi: 10.1149/2.0341915jes
